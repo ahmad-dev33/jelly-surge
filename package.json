@@ -1,0 +1,20 @@
+{
+  "name": "jelly-surge",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A mobile-first territory strategy game with a gold economy, ranks, player ads, and an optional Polygon token bridge.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/smoke.mjs"
+  },
+  "keywords": [
+    "android",
+    "pwa",
+    "game",
+    "canvas",
+    "territory",
+    "polygon",
+    "erc20"
+  ],
+  "license": "UNLICENSED"
+}
