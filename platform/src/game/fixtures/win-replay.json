@@ -1,0 +1,44 @@
+{
+  "description": "Deterministic player win on Lagoon 1 (online mode, no AI).",
+  "levelIndex": 0,
+  "seed": 20261121,
+  "durationTicks": 529,
+  "finalPhase": "won",
+  "finalWinner": "player",
+  "captures": {
+    "player": 2,
+    "enemy": 0
+  },
+  "events": [
+    {
+      "tick": 0,
+      "owner": "player",
+      "intent": {
+        "type": "send",
+        "sourceId": "b0",
+        "targetId": "b2",
+        "ratio": 1
+      }
+    },
+    {
+      "tick": 440,
+      "owner": "player",
+      "intent": {
+        "type": "send",
+        "sourceId": "b2",
+        "targetId": "b1",
+        "ratio": 1
+      }
+    },
+    {
+      "tick": 440,
+      "owner": "player",
+      "intent": {
+        "type": "send",
+        "sourceId": "b0",
+        "targetId": "b1",
+        "ratio": 1
+      }
+    }
+  ]
+}
