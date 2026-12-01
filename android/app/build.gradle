@@ -1,0 +1,32 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.example.jellysurge"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.example.jellysurge"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "0.1.0"
+    }
+}
+
+tasks.register("syncWebAssets", Copy) {
+    from(rootProject.file("..")) {
+        include "index.html"
+        include "tailwind.css"
+        include "game.js"
+        include "manifest.webmanifest"
+        include "sw.js"
+        include "assets/**"
+        exclude "android/**"
+        exclude "preview.png"
+    }
+    into(layout.projectDirectory.dir("src/main/assets/www"))
+}
+
+preBuild.dependsOn("syncWebAssets")
