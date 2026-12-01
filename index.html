@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#12231f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Jelly Surge">
+    <title>Jelly Surge — Territory Arena</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    <link rel="stylesheet" href="tailwind.css">
+  </head>
+  <body class="h-full overflow-hidden text-ink">
+    <div class="grid min-h-dvh grid-rows-app gap-2 p-safe">
+      <header id="gameTopbar" class="flex items-center justify-between gap-2 rounded-lg border border-line bg-panel p-3 shadow-panel backdrop-blur">
+        <button id="homeBtn" class="icon-button" type="button" title="الرئيسية" aria-label="الرئيسية">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"></path><path d="M6.5 10.5V19h11v-8.5"></path></svg>
+        </button>
+
+        <div class="flex min-w-0 items-center gap-2 text-right">
+          <span class="brand-mark h-11 w-11 flex-none" aria-hidden="true"></span>
+          <div class="grid min-w-0 gap-1">
+            <strong class="leading-none">Jelly Surge</strong>
+            <span id="levelName" class="text-xs text-muted hide-compact">Lagoon 1</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-2" aria-live="polite">
+          <button id="rankChip" class="rank-chip" type="button" title="ملفي الشخصي">
+            <span id="rankIcon">🥉</span>
+            <span id="rankName" class="hide-compact">برونزي</span>
+          </button>
+          <div class="stat-box grid text-center">
+            <span id="playerGoldCount" class="text-lg font-extrabold leading-none text-gold">0</span>
+            <small class="text-xs text-muted">ذهب</small>
+          </div>
+          <div class="stat-box grid text-center hide-compact">
+            <span id="playerBaseCount" class="text-lg font-extrabold leading-none text-gold">1</span>
+            <small class="text-xs text-muted">قواعد</small>
+          </div>
+          <div class="stat-box grid text-center hide-compact">
+            <span id="playerUnitCount" class="text-lg font-extrabold leading-none text-gold">24</span>
+            <small class="text-xs text-muted">هلام</small>
+          </div>
+        </div>
+
+        <nav class="flex gap-2" aria-label="Game controls">
+          <button id="pauseBtn" class="icon-button" type="button" title="إيقاف" aria-label="إيقاف">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"></path></svg>
+          </button>
+          <button id="soundBtn" class="icon-button" type="button" title="الصوت" aria-label="الصوت">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path class="sound-wave" d="M16 8c1.3 1.1 2 2.5 2 4s-.7 2.9-2 4"></path></svg>
+          </button>
+          <button id="restartBtn" class="icon-button" type="button" title="إعادة" aria-label="إعادة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7a7 7 0 1 1-1.5 7.7"></path><path d="M7 7H3V3"></path></svg>
+          </button>
+        </nav>
+      </header>
+
+      <main class="relative min-h-0 overflow-hidden rounded-lg border border-line bg-stage shadow-stage">
+        <canvas id="gameCanvas" class="block h-full w-full touch-none" aria-label="Jelly Surge game board"></canvas>
+        <div id="toast" class="toast pointer-events-none absolute bottom-4 right-1/2 z-40 max-w-toast translate-x-1/2 rounded-lg border border-line bg-panel-strong px-4 py-2 text-sm opacity-0 transition" role="status" aria-live="polite"></div>
+
+        <section id="mainMenu" class="absolute inset-0 z-30 grid place-items-center bg-menu p-4 backdrop-blur">
+          <div class="menu-card w-full max-w-md rounded-lg border border-line bg-panel p-5 text-center shadow-panel">
+            <span class="text-xs font-extrabold uppercase tracking-normal text-gold">territory arena · play to earn</span>
+            <h1 class="mt-2 text-4xl font-black">Jelly Surge</h1>
+            <p class="mx-auto mb-2 mt-2 text-sm leading-relaxed text-muted">سيطر على النوى، اجمع الذهب، وارتقِ في الرتب.</p>
+
+            <div id="menuProfileStrip" class="menu-profile-strip">
+              <div class="menu-profile-top">
+                <span id="menuRankIcon" class="menu-rank-icon">🥉</span>
+                <div class="menu-profile-text">
+                  <strong id="menuName">لاعب</strong>
+                  <span id="menuRankName" class="text-xs text-muted">برونزي</span>
+                </div>
+                <div class="menu-gold">
+                  <span id="menuGold">0</span>
+                  <small>ذهب</small>
+                </div>
+              </div>
+              <div class="xp-bar" role="progressbar" aria-label="تقدم الرتبة">
+                <span id="menuXpBar" class="xp-fill" style="width:0%"></span>
+              </div>
+              <span id="menuXpText" class="text-xs text-muted">0 / 300 XP</span>
+            </div>
+
+            <div class="mt-3 grid gap-2">
+              <button id="soloBtn" class="menu-primary button-press" type="button">لعب فردي</button>
+              <button id="onlineBtn" class="menu-button button-press" type="button">أونلاين ضد لاعب</button>
+              <button id="levelsBtn" class="menu-button button-press" type="button">المراحل</button>
+            </div>
+
+            <div class="menu-grid mt-2">
+              <button id="profileBtn" class="menu-tile button-press" type="button">
+                <span class="menu-tile-icon">👤</span>
+                <span>ملفي</span>
+              </button>
+              <button id="shopBtn" class="menu-tile button-press" type="button">
+                <span class="menu-tile-icon">🛒</span>
+                <span>المتجر</span>
+              </button>
+              <button id="adsBtn" class="menu-tile button-press" type="button">
+                <span class="menu-tile-icon">📣</span>
+                <span>الإعلانات</span>
+              </button>
+              <button id="leaderboardBtn" class="menu-tile button-press" type="button">
+                <span class="menu-tile-icon">🏆</span>
+                <span>المتصدرون</span>
+              </button>
+              <button id="settingsBtn" class="menu-tile button-press" type="button">
+                <span class="menu-tile-icon">⚙️</span>
+                <span>الإعدادات</span>
+              </button>
+            </div>
+
+            <div id="adBillboard" class="ad-billboard mt-3" aria-live="polite">
+              <div class="ad-billboard-empty">لا توجد إعلانات نشطة بعد. أنشئ حملتك من زر «الإعلانات».</div>
+            </div>
+
+            <p id="demoNotice" class="shop-note mt-3 hidden">نسخة تجريبية على GitHub Pages: التقدّم محفوظ في هذا المتصفح فقط. الأونلاين ولوحة المتصدرين العامة تحتاج تشغيل السيرفر server.js.</p>
+
+            <details class="online-config mt-3">
+              <summary>إعدادات الأونلاين</summary>
+              <label for="serverUrlInput" class="mt-2 block text-right text-xs text-muted">سيرفر الأونلاين</label>
+              <input id="serverUrlInput" class="input-field ltr mt-2 text-left" type="text" autocomplete="off" spellcheck="false" placeholder="ws://127.0.0.1:4173/online">
+              <p id="onlineStatus" class="mt-2 text-xs text-muted">جاهز</p>
+            </details>
+          </div>
+        </section>
+
+        <section id="levelsPanel" class="absolute inset-0 z-40 hidden place-items-center bg-menu p-5 backdrop-blur">
+          <div class="w-full max-w-md rounded-lg border border-line bg-panel p-5 shadow-panel">
+            <div class="mb-2 flex items-center justify-between gap-3">
+              <h2 class="text-lg font-black">المراحل</h2>
+              <button id="levelsBackBtn" class="menu-button button-press px-3 py-2" type="button">رجوع</button>
+            </div>
+            <p class="mb-3 text-xs text-muted">أكمل مرحلة لفتح التالية. المكافآت تزداد مع الصعوبة.</p>
+            <div id="levelList" class="grid grid-cols-levels gap-2"></div>
+          </div>
+        </section>
+
+        <section id="sidePanel" class="absolute inset-0 z-50 hidden place-items-center bg-menu p-3 backdrop-blur">
+          <div class="panel-card w-full max-w-md rounded-lg border border-line bg-panel shadow-panel">
+            <div class="panel-head">
+              <h2 id="panelTitle" class="text-lg font-black">الملف</h2>
+              <button id="panelCloseBtn" class="icon-button" type="button" title="إغلاق" aria-label="إغلاق">✕</button>
+            </div>
+            <div id="panelBody" class="panel-body"></div>
+          </div>
+        </section>
+
+        <section id="overlay" class="absolute inset-0 z-40 hidden place-items-center bg-menu p-5 backdrop-blur">
+          <div class="w-full max-w-md rounded-lg border border-line bg-panel p-5 text-center shadow-panel">
+            <span id="overlayLabel" class="text-xs font-extrabold uppercase tracking-normal text-gold">match</span>
+            <h2 id="overlayTitle" class="mt-2 text-4xl font-black">Jelly Surge</h2>
+            <p id="overlayMessage" class="mx-auto mt-3 text-sm leading-relaxed text-muted">استول على كل النوى الحمراء قبل أن تتمدد.</p>
+            <div id="overlayRewards" class="reward-strip hidden"></div>
+            <button id="startBtn" class="menu-primary button-press mt-4" type="button">ابدأ</button>
+          </div>
+        </section>
+      </main>
+
+      <footer id="gameBottombar" class="flex items-center justify-between gap-2 rounded-lg border border-line bg-panel p-3 shadow-panel backdrop-blur">
+        <div class="grid min-w-0 gap-1 text-right">
+          <span id="selectionName" class="text-xs text-muted">اختر نواة لك</span>
+          <strong id="selectionUnits" class="ltr text-left text-lg font-black">--</strong>
+        </div>
+        <div class="flex gap-2">
+          <button id="sendModeBtn" class="control-pill button-press min-w-24" type="button" title="طريقة الإرسال" aria-label="طريقة الإرسال">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            <span id="sendModeText">نصف</span>
+          </button>
+          <button id="upgradeBtn" class="control-pill button-press min-w-28" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l6 8h-4v8h-4v-8H6z"></path></svg>
+            <span id="upgradeText">ترقية</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      window.JELLY_STATIC_DEMO = /(^|\.)github\.io$/i.test(location.hostname) || new URLSearchParams(location.search).has("demo");
+    </script>
+    <script src="static-demo.js"></script>
+    <script src="game.js" defer></script>
+  </body>
+</html>
