@@ -13,6 +13,8 @@
   if (!window.JELLY_STATIC_DEMO) return;
 
   var STORE_KEY = "jelly-surge-demo-store-v1";
+  var API_BASE = new URL(".", location.href).pathname.replace(/\/?$/, "/");
+  var API_PREFIX = API_BASE + "api/";
 
   var RANKS = [
     { id: "bronze", name: "برونزي", icon: "🥉", min: 0, color: "#cd7f32" },
@@ -581,7 +583,7 @@
     } catch {
       return originalFetch(input, opts);
     }
-    if (url.origin !== location.origin || url.pathname.indexOf("/api/") !== 0) {
+    if (url.origin !== location.origin || url.pathname.indexOf(API_PREFIX) !== 0) {
       return originalFetch(input, opts);
     }
 
@@ -593,7 +595,8 @@
         body = {};
       }
     }
-    var result = handle(url.pathname, (opts.method || "GET").toUpperCase(), url, body);
+    var apiPath = "/api/" + url.pathname.slice(API_PREFIX.length);
+    var result = handle(apiPath, (opts.method || "GET").toUpperCase(), url, body);
     return Promise.resolve(new Response(JSON.stringify(result.data), {
       status: result.status,
       headers: { "Content-Type": "application/json; charset=utf-8" }
