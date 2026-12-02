@@ -291,8 +291,13 @@
     return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
   }
 
+  function apiUrl(path) {
+    const base = new URL(".", location.href).pathname;
+    return base + path.replace(/^\/+/, "");
+  }
+
   async function api(path, options = {}) {
-    const response = await fetch(path, {
+    const response = await fetch(apiUrl(path), {
       headers: { "Content-Type": "application/json" },
       ...options
     });
