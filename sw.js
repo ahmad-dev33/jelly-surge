@@ -1,4 +1,4 @@
-const CACHE_NAME = "jelly-surge-v4";
+const CACHE_NAME = "jelly-surge-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -29,7 +29,8 @@ self.addEventListener("fetch", (event) => {
   }
 
   const url = new URL(event.request.url);
-  if (url.origin !== location.origin || url.pathname.startsWith("/api/")) {
+  const basePath = new URL(".", location.href).pathname;
+  if (url.origin !== location.origin || url.pathname.startsWith("/api/") || url.pathname.startsWith(`${basePath}api/`)) {
     return;
   }
 
